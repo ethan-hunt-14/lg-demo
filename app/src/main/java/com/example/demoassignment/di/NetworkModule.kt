@@ -28,11 +28,10 @@ object NetworkModule {
     @Provides
     @Singleton
     fun provideOkHttp(
-        interceptor: HttpLoggingInterceptor
+        //interceptor: HttpLoggingInterceptor
     ): OkHttpClient {
-        return OkHttpClient.Builder()
-            .addInterceptor(interceptor)
-            .build()
+        return OkHttpClient.Builder().build()
+            //.addInterceptor(interceptor).build()
     }
 
     @Provides

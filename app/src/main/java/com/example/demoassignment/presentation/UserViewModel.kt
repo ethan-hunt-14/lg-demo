@@ -22,6 +22,10 @@ class UserViewModel @Inject constructor(
         loadUsers()
     }
 
+    private fun loadData() = viewModelScope.launch {
+        getUsersUseCase.invoke()
+    }
+
     private fun loadUsers() {
         viewModelScope.launch {
             _state.update {
@@ -31,16 +35,13 @@ class UserViewModel @Inject constructor(
             runCatching {
                 getUsersUseCase()
             }.onSuccess { users ->
-
                 _state.update {
                     it.copy(
                         loading = false,
                         users = users
                     )
                 }
-
             }.onFailure { throwable ->
-
                 _state.update {
                     it.copy(
                         loading = false,
